@@ -2,6 +2,7 @@ import { useState } from 'react';
 import DataGuideModal from './components/wrapped/DataGuideModal.js';
 import FileDropzone from './components/wrapped/FileDropzone.js';
 import IngestionSummary from './components/wrapped/IngestionSummary.js';
+import WrappedDashboard from './components/wrapped/WrappedDashboard.js';
 import type { IngestionReport } from './types/index.js';
 
 export default function App() {
@@ -40,31 +41,11 @@ export default function App() {
           </div>
         ) : report.streams.length === 0 ? (
           <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 py-6">
-            <IngestionSummary onReset={resetImport} report={report} />
+            <IngestionSummary defaultOpen report={report} />
             <FileDropzone onIngestionComplete={setReport} onOpenGuide={openDataGuide} />
           </div>
         ) : (
-          <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[minmax(18rem,0.8fr)_minmax(0,1.2fr)]">
-            <IngestionSummary onReset={resetImport} report={report} />
-            <section
-              aria-labelledby="dashboard-placeholder-heading"
-              className="flex min-h-80 flex-col items-center justify-center rounded-none border border-zinc-800 bg-zinc-950 p-8 text-center"
-            >
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-orange-400">
-                Import complete / Dashboard pending
-              </p>
-              <h1
-                className="mt-4 font-mono text-2xl font-semibold tracking-tight text-zinc-100"
-                id="dashboard-placeholder-heading"
-              >
-                Your Wrapped dashboard starts here
-              </h1>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-400">
-                Your listening history is loaded locally. The dashboard will appear in this
-                workspace.
-              </p>
-            </section>
-          </div>
+          <WrappedDashboard onReset={resetImport} report={report} />
         )}
       </main>
 
