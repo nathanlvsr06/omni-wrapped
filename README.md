@@ -21,7 +21,7 @@ A local-first, privacy-focused web application to analyze and visualize your com
 - [x] Repository setup, core types, and architecture (`omni-wrapped`)
 - [x] **V1 — Spotify Parser:** Ingestion and validation of `Streaming_History_Audio_*.json` files
 - [x] **V1 — Aggregation Engine:** Timeframe filtering and statistical calculations
-- [ ] **V1 — Wrapped UI:** Interactive dashboard, rankings, and listening habit charts
+- [x] **V1 — Wrapped UI:** Interactive dashboard, rankings, and listening habit charts
 - [ ] **V2 — Multi-Platform Support:** Parsers for Last.fm, Apple Music, and Deezer
 
 ---
