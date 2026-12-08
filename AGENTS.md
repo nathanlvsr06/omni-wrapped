@@ -4,8 +4,8 @@
 
 - This is a Vite + React + strict TypeScript app (`strict: true`). The entrypoint is `src/main.tsx` → `src/App.tsx`; the current `App` is still the Vite starter.
 - Install dependencies with `npm ci` (CI uses Node 22).
-- Always run checks in CI order before finishing a task: `npm run format:check`, `npm run typecheck`, `npm run lint`, then `npm run build`. There is currently no test script.
-- `npm run format` formats only `src/**/*.{ts,tsx,css}`; `format:check` checks the same files.
+- Always run checks in CI order before finishing a task: `npm run format:check`, `npm run typecheck`, `npm run lint`, `npm test`, then `npm run build`.
+- Unit tests live under root `tests/`, mirroring `src/` (for example, `tests/parsers/`). `npm run format` and `format:check` cover `src/**/*.{ts,tsx,css}` and `tests/**/*.{ts,tsx}`; `npm run typecheck` checks both directories.
 - `vite.config.ts` sets `base: "/omni-wrapped/"` for subpath hosting; keep it in sync if the deployment path changes.
 
 ## Architecture & Boundaries
