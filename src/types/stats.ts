@@ -23,7 +23,7 @@ export interface WrappedStats {
   topTracks: RankedItem[];
   topAlbums: RankedItem[];
   hourlyDistribution: number[];
-  weekdayDistribution: number[];
+  weekdayDistribution: number[]; // UTC weekdays: Monday at index 0 through Sunday at index 6.
   monthlyDistribution: number[];
   skipRate: number;
   shuffleRate: number;
