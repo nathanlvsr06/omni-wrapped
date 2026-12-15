@@ -10,7 +10,7 @@ export default function PlatformIcon({ platformId, className = 'h-5 w-5' }: Plat
         <circle cx="12" cy="12" fill="currentColor" r="11" />
         <path
           d="M6.4 9.2c3.6-1.1 7.6-.7 11.1 1.1M7.1 12.2c3-0.8 6.4-.5 9.3 1M7.8 15c2.4-.6 5.1-.4 7.5.8"
-          stroke="#09090b"
+          stroke="var(--color-canvas)"
           strokeLinecap="round"
           strokeWidth="1.7"
         />
