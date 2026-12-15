@@ -18,14 +18,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
-      <header className="border-b border-zinc-800 bg-zinc-950">
+    <div className="min-h-screen bg-canvas text-text-primary">
+      <header className="border-b border-border bg-canvas">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <span className="font-mono text-lg font-bold tracking-tight text-zinc-100">
-            OMNI <span className="text-orange-500">WRAPPED</span>
+          <span className="font-mono text-lg font-bold tracking-tight text-text-primary">
+            OMNI <span className="text-accent">WRAPPED</span>
           </span>
           <button
-            className="rounded-none border border-orange-500/50 bg-transparent px-4 py-2 font-mono text-sm text-orange-400 transition-colors hover:border-orange-400 hover:bg-orange-500/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400"
+            className="rounded-none border border-accent/50 bg-transparent px-4 py-2 font-mono text-sm text-accent-text transition-colors hover:border-accent-text hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
             onClick={() => openDataGuide()}
             type="button"
           >

@@ -72,15 +72,15 @@ export default function FilterBar({
   };
 
   return (
-    <section className="rounded-none border border-zinc-800 bg-zinc-950 p-4 sm:p-5">
+    <section className="rounded-none border border-border bg-canvas p-4 sm:p-5">
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto]">
         <div className="space-y-4">
           <label className="flex flex-col gap-2 sm:max-w-xs">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
               TIME PERIOD / UTC
             </span>
             <select
-              className="rounded-none border border-zinc-800 bg-zinc-950 px-3 py-2 font-mono text-sm text-zinc-100 focus-visible:outline-2 focus-visible:outline-orange-500"
+              className="rounded-none border border-border bg-canvas px-3 py-2 font-mono text-sm text-text-primary focus-visible:outline-2 focus-visible:outline-accent"
               onChange={(event) => handlePeriodChange(event.currentTarget.value)}
               value={selectedPeriod}
             >
@@ -100,11 +100,11 @@ export default function FilterBar({
               onSubmit={handleCustomRangeSubmit}
             >
               <label className="flex flex-col gap-2">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
                   START DATE / UTC
                 </span>
                 <input
-                  className="[color-scheme:dark] rounded-none border border-zinc-800 bg-zinc-950 px-3 py-2 font-mono text-sm text-zinc-100 focus-visible:outline-2 focus-visible:outline-orange-500"
+                  className="[color-scheme:dark] rounded-none border border-border bg-canvas px-3 py-2 font-mono text-sm text-text-primary focus-visible:outline-2 focus-visible:outline-accent"
                   onChange={(event) => {
                     setStartDate(event.currentTarget.value);
                     setDateError(null);
@@ -114,11 +114,11 @@ export default function FilterBar({
                 />
               </label>
               <label className="flex flex-col gap-2">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
                   END DATE / UTC
                 </span>
                 <input
-                  className="[color-scheme:dark] rounded-none border border-zinc-800 bg-zinc-950 px-3 py-2 font-mono text-sm text-zinc-100 focus-visible:outline-2 focus-visible:outline-orange-500"
+                  className="[color-scheme:dark] rounded-none border border-border bg-canvas px-3 py-2 font-mono text-sm text-text-primary focus-visible:outline-2 focus-visible:outline-accent"
                   onChange={(event) => {
                     setEndDate(event.currentTarget.value);
                     setDateError(null);
@@ -128,7 +128,7 @@ export default function FilterBar({
                 />
               </label>
               <button
-                className="rounded-none border border-orange-500 px-4 py-2 font-mono text-xs text-orange-400 transition-colors hover:bg-orange-500 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400"
+                className="rounded-none border border-accent px-4 py-2 font-mono text-xs text-accent-text transition-colors hover:bg-accent hover:text-text-inverse focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
                 type="submit"
               >
                 APPLY RANGE
@@ -136,23 +136,23 @@ export default function FilterBar({
             </form>
           )}
           {isCustomRangeSelected && dateError !== null && (
-            <p className="font-mono text-xs text-orange-400" role="alert">
+            <p className="font-mono text-xs text-accent-text" role="alert">
               {dateError}
             </p>
           )}
         </div>
 
         <fieldset className="min-w-0">
-          <legend className="mb-2 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+          <legend className="mb-2 font-mono text-[11px] uppercase tracking-wider text-text-muted">
             RANK BY
           </legend>
-          <div className="flex border border-zinc-800">
+          <div className="flex border border-border">
             <button
               aria-pressed={sortMetric === 'playTime'}
-              className={`rounded-none px-3 py-2 font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-orange-500 ${
+              className={`rounded-none px-3 py-2 font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
                 sortMetric === 'playTime'
-                  ? 'bg-orange-500 text-zinc-950'
-                  : 'bg-zinc-950 text-zinc-400 hover:text-zinc-100'
+                  ? 'bg-accent text-text-inverse'
+                  : 'bg-canvas text-text-secondary hover:text-text-primary'
               }`}
               onClick={() => onSortMetricChange('playTime')}
               type="button"
@@ -161,10 +161,10 @@ export default function FilterBar({
             </button>
             <button
               aria-pressed={sortMetric === 'playCount'}
-              className={`rounded-none border-l border-zinc-800 px-3 py-2 font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-orange-500 ${
+              className={`rounded-none border-l border-border px-3 py-2 font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
                 sortMetric === 'playCount'
-                  ? 'bg-orange-500 text-zinc-950'
-                  : 'bg-zinc-950 text-zinc-400 hover:text-zinc-100'
+                  ? 'bg-accent text-text-inverse'
+                  : 'bg-canvas text-text-secondary hover:text-text-primary'
               }`}
               onClick={() => onSortMetricChange('playCount')}
               type="button"

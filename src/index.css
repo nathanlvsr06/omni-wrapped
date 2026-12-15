@@ -1,15 +1,43 @@
 @import 'tailwindcss';
 
+@theme {
+  /* Canvas & surfaces */
+  --color-canvas: #09090b;
+  --color-surface: #18181b;
+  --color-surface-elevated: #27272a;
+
+  /* Borders */
+  --color-border: #27272a;
+  --color-border-strong: #3f3f46;
+
+  /* Typography */
+  --color-text-primary: #f4f4f5;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #71717a;
+  --color-text-inverse: #09090b;
+
+  /* Accent palette */
+  --color-accent: #eab308;
+  --color-accent-hover: #ca8a04;
+  --color-accent-text: #facc15;
+
+  /* Semantic status */
+  --color-success: #10b981;
+  --color-success-text: #34d399;
+  --color-danger: #ef4444;
+  --color-danger-text: #f87171;
+}
+
 @layer base {
   html {
     color-scheme: dark;
   }
 
   body {
-    @apply bg-zinc-950 text-zinc-100 antialiased;
+    @apply bg-canvas text-text-primary antialiased;
   }
 
   ::selection {
-    @apply bg-orange-500 text-zinc-950;
+    @apply bg-accent text-text-inverse;
   }
 }
