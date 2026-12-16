@@ -29,7 +29,7 @@ export default function WrappedDashboard({ report, onReset }: WrappedDashboardPr
   const clearTimeFilter = () => setTimeFilter({ type: 'all' });
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6">
+    <div className="mx-auto w-full max-w-7xl space-y-6">
       <header className="flex flex-col gap-4 border border-border bg-canvas p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent-text">
@@ -83,7 +83,7 @@ export default function WrappedDashboard({ report, onReset }: WrappedDashboardPr
             >
               TOP LISTENING / RANKED
             </h2>
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-3">
               <RankedListCard
                 items={stats.topArtists}
                 sortMetric={sortMetric}
