@@ -1,8 +1,8 @@
 # omni-wrapped
 
-A local-first, privacy-focused web application to analyze and visualize your complete music streaming history directly in the browser.
+A local-first, privacy-focused web application to analyze and visualize your music streaming history directly in the browser.
 
-> **Project Status:** `v0.1.0-alpha` — Currently focusing on **V1 (Spotify Extended Streaming History MVP)**.
+> **Live App:** [nathanlvsr06.github.io/omni-wrapped](https://nathanlvsr06.github.io/omni-wrapped/) · **Current version:** `v1.0.1`
 
 ---
 
@@ -19,22 +19,22 @@ A local-first, privacy-focused web application to analyze and visualize your com
 ## Project Roadmap & Progress
 
 - [x] Repository setup, core types, and architecture (`omni-wrapped`)
-- [x] **V1 — Spotify Parser:** Ingestion and validation of `Streaming_History_Audio_*.json` files
-- [x] **V1 — Aggregation Engine:** Timeframe filtering and statistical calculations
-- [x] **V1 — Wrapped UI:** Interactive dashboard, rankings, and listening habit charts
-- [ ] **V2 — Multi-Platform Support:** Parsers for Last.fm, Apple Music, and Deezer
+- [x] **V1 — Spotify Import:** Local ingestion of Spotify Extended Streaming History JSON files
+- [x] **V1 — Analytics Engine:** Stream filtering, time-period filtering, and listening statistics
+- [x] **V1 — Wrapped Dashboard:** Metrics, rankings, activity charts, and data export guidance
+- [ ] **V2 — Multi-Platform Support:** Parsers for additional streaming platforms
 
 ---
 
-## Planned Features (V1 — Spotify)
+## Implemented Features (V1 — Spotify)
 
-- **Drag-and-Drop Import:** Load multiple `.json` files or an archive directly from your Spotify data export.
-- **Automatic Data Cleaning:**
-  - Filters out accidental plays shorter than 30 seconds (`ms_played < 30000`).
-  - Separates or excludes non-music entries (podcasts and audiobooks).
-- **Global Metrics:** Total listening time (minutes, hours, days), valid stream count, and unique track, artist, and album counts.
-- **Top Rankings:** Top artists, tracks, and albums sortable by total playtime or play count.
-- **Listening Habits:** Hourly (0–23h), weekday, and monthly activity distributions, plus skip rate and shuffle ratio.
+- **Local JSON Import:** Select or drop multiple Spotify Extended Streaming History `.json` files; processing happens in browser memory.
+- **Stream Filtering:** Excludes streams shorter than 30 seconds and non-music entries such as podcasts and audiobooks.
+- **Time Periods:** Explore all-time listening, an available calendar year, or a custom UTC date range.
+- **Listening Metrics:** Total listening time and streams, unique tracks, artists, and albums, average stream length, skip rate, and shuffle rate.
+- **Rankings:** Top artists, tracks, and albums, sortable by play time or play count.
+- **Activity Charts:** Hourly, weekday, and monthly listening distributions in UTC.
+- **Data Export Guide:** An in-app guide explains how to request and prepare supported streaming-history exports.
 
 ---
 
@@ -52,17 +52,26 @@ A local-first, privacy-focused web application to analyze and visualize your com
 omni-wrapped/
 ├── public/
 ├── src/
-│   ├── types/               # Strict TypeScript interfaces (NormalizedStream, WrappedStats)
-│   ├── parsers/             # Platform-specific parsers (V1: spotify.ts)
-│   ├── engine/              # Filtering, aggregation, and metrics calculation
 │   ├── components/
-│   │   ├── ui/              # Generic reusable UI primitives
-│   │   └── wrapped/         # Wrapped cards, charts, and dashboard views
+│   │   └── wrapped/         # Import, guide, and Wrapped dashboard UI
+│   ├── data/                # Platform export guide content
+│   ├── engine/              # Pure filtering, aggregation, and metrics logic
+│   ├── parsers/             # Platform parsers (V1: Spotify)
+│   ├── types/               # Normalized streams and Wrapped statistics
 │   ├── App.tsx
-│   └── main.tsx
+│   ├── index.css
+│   ├── main.tsx
+│   └── vite-env.d.ts
+├── tests/
+│   ├── components/wrapped/
+│   ├── engine/
+│   └── parsers/
+├── AGENTS.md
+├── CHANGELOG.md
 ├── README.md
 ├── package.json
-└── tsconfig.json
+├── tsconfig.json
+└── vite.config.ts
 ```
 
 ---
@@ -71,15 +80,15 @@ omni-wrapped/
 
 ### Prerequisites
 
-- Node.js (v20+ recommended)
+- Node.js 22
 - npm
 
 ### Local Installation
 
 ```bash
-git clone [https://github.com/](https://github.com/)nathanlvsr06/omni-wrapped.git
+git clone https://github.com/nathanlvsr06/omni-wrapped.git
 cd omni-wrapped
-npm install
+npm ci
 npm run dev
 ```
 
