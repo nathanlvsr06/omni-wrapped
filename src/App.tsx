@@ -19,7 +19,7 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-canvas text-text-primary">
-      <header className="border-b border-border bg-canvas">
+      <header className="w-full border-b border-border bg-canvas">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <span className="font-mono text-lg font-bold tracking-tight text-text-primary">
             OMNI <span className="text-accent">WRAPPED</span>
@@ -34,7 +34,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto flex max-w-7xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-12">
+      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-12">
         {report === null ? (
           <div className="flex flex-1 items-center justify-center py-8">
             <FileDropzone onIngestionComplete={setReport} onOpenGuide={openDataGuide} />
@@ -49,7 +49,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-border bg-canvas">
+      <footer className="w-full border-t border-border bg-canvas">
         <div className="mx-auto flex max-w-7xl justify-end px-4 py-3 sm:px-6">
           <a
             aria-label={`Omni Wrapped version v${__APP_VERSION__} (opens in a new tab)`}

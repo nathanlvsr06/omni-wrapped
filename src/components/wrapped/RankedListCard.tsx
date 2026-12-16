@@ -41,13 +41,13 @@ export default function RankedListCard({ title, items, sortMetric }: RankedListC
               topMetric > 0 ? Math.max(0, Math.min(100, (metric / topMetric) * 100)) : 0;
 
             return (
-              <li className="px-4 py-3" key={item.key}>
-                <div className="flex items-start gap-3">
+              <li className="min-w-0 px-4 py-3" key={item.key}>
+                <div className="flex min-w-0 items-start gap-3">
                   <span className="pt-0.5 font-mono text-xs text-text-muted">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="break-words text-sm font-medium text-text-primary">
                           {item.name}
