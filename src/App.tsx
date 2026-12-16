@@ -18,14 +18,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
-      <header className="border-b border-zinc-800 bg-zinc-950">
+    <div className="flex min-h-screen flex-col bg-canvas text-text-primary">
+      <header className="w-full border-b border-border bg-canvas">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <span className="font-mono text-lg font-bold tracking-tight text-zinc-100">
-            OMNI <span className="text-orange-500">WRAPPED</span>
+          <span className="font-mono text-lg font-bold tracking-tight text-text-primary">
+            OMNI <span className="text-accent">WRAPPED</span>
           </span>
           <button
-            className="rounded-none border border-orange-500/50 bg-transparent px-4 py-2 font-mono text-sm text-orange-400 transition-colors hover:border-orange-400 hover:bg-orange-500/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400"
+            className="rounded-none border border-accent/50 bg-transparent px-4 py-2 font-mono text-sm text-accent-text transition-colors hover:border-accent-text hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
             onClick={() => openDataGuide()}
             type="button"
           >
@@ -34,9 +34,9 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-12">
         {report === null ? (
-          <div className="flex min-h-[calc(100vh-10rem)] items-center justify-center py-8">
+          <div className="flex flex-1 items-center justify-center py-8">
             <FileDropzone onIngestionComplete={setReport} onOpenGuide={openDataGuide} />
           </div>
         ) : report.streams.length === 0 ? (
@@ -48,6 +48,20 @@ export default function App() {
           <WrappedDashboard onReset={resetImport} report={report} />
         )}
       </main>
+
+      <footer className="w-full border-t border-border bg-canvas">
+        <div className="mx-auto flex max-w-7xl justify-end px-4 py-3 sm:px-6">
+          <a
+            aria-label={`Omni Wrapped version v${__APP_VERSION__} (opens in a new tab)`}
+            className="font-mono text-xs text-text-muted transition-colors hover:text-accent"
+            href="https://github.com/nathanlvsr06/omni-wrapped/releases"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            v{__APP_VERSION__}
+          </a>
+        </div>
+      </footer>
 
       {isGuideOpen && (
         <DataGuideModal initialPlatformId={initialGuidePlatformId} onClose={closeDataGuide} />

@@ -26,8 +26,8 @@ function DistributionChart({
   const columns = `repeat(${labels.length}, minmax(0, 1fr))`;
 
   return (
-    <figure className="min-w-0 border border-zinc-800 bg-zinc-950 p-4" aria-label={title}>
-      <figcaption className="mb-4 font-mono text-xs font-semibold tracking-[0.18em] text-orange-400">
+    <figure className="min-w-0 border border-border bg-canvas p-4" aria-label={title}>
+      <figcaption className="mb-4 font-mono text-xs font-semibold tracking-[0.18em] text-accent-text">
         {title}
       </figcaption>
       <div className="overflow-x-auto">
@@ -42,26 +42,26 @@ function DistributionChart({
             return (
               <li className="min-w-0 text-center" key={label}>
                 <span
-                  className="mb-1 block font-mono text-[9px] text-zinc-400"
+                  className="mb-1 block font-mono text-[9px] text-text-secondary"
                   title={`${label}: ${value} streams`}
                 >
                   {formatCount(value)}
                 </span>
                 <div
-                  className="relative h-36 border-b border-zinc-800"
+                  className="relative h-36 border-b border-border"
                   title={`${label}: ${value} streams`}
                 >
                   {value === 0 ? (
-                    <div className="absolute inset-x-0 bottom-0 h-px bg-zinc-700" />
+                    <div className="absolute inset-x-0 bottom-0 h-px bg-border-strong" />
                   ) : (
                     <div
                       aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 bg-orange-500"
+                      className="absolute inset-x-0 bottom-0 bg-accent"
                       style={{ height: `${barHeight}%` }}
                     />
                   )}
                 </div>
-                <span className="mt-2 block font-mono text-[9px] text-zinc-500">{label}</span>
+                <span className="mt-2 block font-mono text-[9px] text-text-muted">{label}</span>
               </li>
             );
           })}
@@ -75,7 +75,7 @@ export default function DistributionCharts({ stats }: DistributionChartsProps) {
   return (
     <section aria-labelledby="distribution-charts-heading">
       <h2
-        className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-orange-400"
+        className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-accent-text"
         id="distribution-charts-heading"
       >
         LISTENING ACTIVITY / UTC

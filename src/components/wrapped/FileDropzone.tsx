@@ -69,8 +69,8 @@ export default function FileDropzone({ onIngestionComplete, onOpenGuide }: FileD
       aria-busy={isProcessing}
       className={`w-full max-w-2xl rounded-none border border-dashed p-6 text-center transition-colors lg:p-12 ${
         isDragging
-          ? 'border-orange-500 bg-orange-500/5'
-          : 'border-zinc-800 bg-zinc-950 hover:border-zinc-600'
+          ? 'border-accent bg-accent/5'
+          : 'border-border bg-canvas hover:border-border-strong'
       }`}
       onDragLeave={handleDragLeave}
       onDragOver={handleDragOver}
@@ -78,15 +78,15 @@ export default function FileDropzone({ onIngestionComplete, onOpenGuide }: FileD
     >
       <div className="mx-auto flex max-w-xl flex-col items-center gap-6">
         <div className="space-y-3">
-          <h1 className="font-mono text-xl font-semibold tracking-tight text-zinc-100 sm:text-2xl">
+          <h1 className="font-mono text-xl font-semibold tracking-tight text-text-primary sm:text-2xl">
             Your music Wrapped, all in one place.
           </h1>
-          <p className="text-sm leading-relaxed text-zinc-300">
+          <p className="text-sm leading-relaxed text-text-secondary">
             Select or drop your exported streaming history files.
           </p>
         </div>
 
-        <label className="inline-flex cursor-pointer items-center justify-center rounded-none border border-orange-500 bg-orange-500 px-5 py-3 font-mono text-sm font-semibold text-zinc-950 transition-colors hover:border-orange-400 hover:bg-orange-400 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-orange-400 has-disabled:cursor-not-allowed has-disabled:opacity-60">
+        <label className="inline-flex cursor-pointer items-center justify-center rounded-none border border-accent bg-accent px-5 py-3 font-mono text-sm font-semibold text-text-inverse transition-colors hover:border-accent-hover hover:bg-accent-hover focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent-text has-disabled:cursor-not-allowed has-disabled:opacity-60">
           {isProcessing ? 'PROCESSING FILES…' : 'SELECT JSON FILES'}
           <input
             accept=".json,application/json"
@@ -98,31 +98,31 @@ export default function FileDropzone({ onIngestionComplete, onOpenGuide }: FileD
           />
         </label>
 
-        <p aria-live="polite" className="min-h-6 font-mono text-xs text-zinc-500">
+        <p aria-live="polite" className="min-h-6 font-mono text-xs text-text-muted">
           {isProcessing ? 'Reading and parsing in browser memory…' : 'OR DROP FILES HERE'}
         </p>
 
         {readError !== null && (
           <p
-            className="w-full rounded-none border border-orange-600 bg-orange-500/10 px-4 py-3 text-left text-sm text-orange-300"
+            className="w-full rounded-none border border-danger bg-danger/10 px-4 py-3 text-left text-sm text-danger-text"
             role="alert"
           >
             {readError}
           </p>
         )}
 
-        <div className="w-full rounded-none border border-zinc-800 bg-zinc-950 p-4 text-left">
-          <p className="font-mono text-xs uppercase tracking-wider text-orange-400">
+        <div className="w-full rounded-none border border-border bg-canvas p-4 text-left">
+          <p className="font-mono text-xs uppercase tracking-wider text-accent-text">
             Privacy notice
           </p>
-          <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+          <p className="mt-2 text-sm leading-relaxed text-text-secondary">
             All files are processed 100% locally in browser memory; zero network uploads.
           </p>
         </div>
 
         <section aria-labelledby="supported-platforms-heading" className="w-full text-left">
           <h2
-            className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400"
+            className="font-mono text-xs uppercase tracking-[0.2em] text-text-secondary"
             id="supported-platforms-heading"
           >
             SUPPORTED PLATFORMS
@@ -130,12 +130,12 @@ export default function FileDropzone({ onIngestionComplete, onOpenGuide }: FileD
           <div className="mt-3 flex flex-wrap gap-2">
             {platformGuides.map((guide) => (
               <button
-                className="inline-flex items-center gap-2 rounded-none border border-zinc-800 bg-zinc-950 px-3 py-2 font-mono text-xs text-zinc-200 transition-colors hover:border-orange-500 hover:text-orange-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
+                className="inline-flex items-center gap-2 rounded-none border border-border bg-canvas px-3 py-2 font-mono text-xs text-text-secondary transition-colors hover:border-accent hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 key={guide.id}
                 onClick={() => onOpenGuide(guide.id)}
                 type="button"
               >
-                <PlatformIcon className="h-5 w-5 text-orange-400" platformId={guide.id} />
+                <PlatformIcon className="h-5 w-5 text-accent-text" platformId={guide.id} />
                 <span>{guide.name}</span>
               </button>
             ))}

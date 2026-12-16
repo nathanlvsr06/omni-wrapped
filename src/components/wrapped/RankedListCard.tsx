@@ -27,44 +27,48 @@ export default function RankedListCard({ title, items, sortMetric }: RankedListC
   const topMetric = items[0] === undefined ? 0 : getMetricValue(items[0], sortMetric);
 
   return (
-    <section className="min-w-0 border border-zinc-800 bg-zinc-950" aria-label={title}>
-      <h2 className="border-b border-zinc-800 px-4 py-3 font-mono text-xs font-semibold tracking-[0.18em] text-orange-400">
+    <section className="min-w-0 border border-border bg-canvas" aria-label={title}>
+      <h2 className="border-b border-border px-4 py-3 font-mono text-xs font-semibold tracking-[0.18em] text-accent-text">
         {title}
       </h2>
       {items.length === 0 ? (
-        <p className="px-4 py-6 font-mono text-xs text-zinc-500">NO RANKED ITEMS</p>
+        <p className="px-4 py-6 font-mono text-xs text-text-muted">NO RANKED ITEMS</p>
       ) : (
-        <ol className="divide-y divide-zinc-800">
+        <ol className="divide-y divide-border">
           {items.map((item, index) => {
             const metric = getMetricValue(item, sortMetric);
             const barWidth =
               topMetric > 0 ? Math.max(0, Math.min(100, (metric / topMetric) * 100)) : 0;
 
             return (
-              <li className="px-4 py-3" key={item.key}>
-                <div className="flex items-start gap-3">
-                  <span className="pt-0.5 font-mono text-xs text-zinc-500">
+              <li className="min-w-0 px-4 py-3" key={item.key}>
+                <div className="flex min-w-0 items-start gap-3">
+                  <span className="pt-0.5 font-mono text-xs text-text-muted">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="break-words text-sm font-medium text-zinc-100">{item.name}</p>
+                        <p className="break-words text-sm font-medium text-text-primary">
+                          {item.name}
+                        </p>
                         {item.subtitle !== undefined && (
-                          <p className="mt-1 break-words text-xs text-zinc-500">{item.subtitle}</p>
+                          <p className="mt-1 break-words text-xs text-text-muted">
+                            {item.subtitle}
+                          </p>
                         )}
                       </div>
                       <div className="shrink-0 text-right">
-                        <p className="font-mono text-xs text-zinc-100">
+                        <p className="font-mono text-xs text-text-primary">
                           {formatPrimaryMetric(item, sortMetric)}
                         </p>
-                        <p className="mt-1 font-mono text-[10px] text-zinc-500">
+                        <p className="mt-1 font-mono text-[10px] text-text-muted">
                           {formatSecondaryMetric(item, sortMetric)}
                         </p>
                       </div>
                     </div>
-                    <div aria-hidden="true" className="mt-3 h-1 w-full bg-zinc-800">
-                      <div className="h-full bg-orange-500" style={{ width: `${barWidth}%` }} />
+                    <div aria-hidden="true" className="mt-3 h-1 w-full bg-surface-elevated">
+                      <div className="h-full bg-accent" style={{ width: `${barWidth}%` }} />
                     </div>
                   </div>
                 </div>
